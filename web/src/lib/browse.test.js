@@ -90,3 +90,26 @@ test('ingredient facet groups variants of the same ingredient', async () => {
   const peach = filterRecipes(data, st({selected: {ingredient: new Set(['peach'])}}));
   assert.ok(peach.length >= 1);
 });
+
+test('test recipes and classifier predictions', async () => {
+  const {withClassifier, classifierCheck, prepare} = await import('./browse.js');
+  const hand = [
+    {id: 'r1', title: 'A', ingredients: [], 'cultural relevance': {score: 4}},
+    {id: 'r2', title: 'B', ingredients: [], 'cultural relevance': {score: 1}},
+    {id: 'r3', title: 'C', ingredients: [], 'cultural relevance': {score: 5}},
+  ];
+  const tests = [{id: 't1', title: 'T', ingredients: [], 'cultural relevance': {score: null}}];
+  const preds = {r1: 'culturally relevant', r2: {label: 'culturally relevant'}, t1: {label: 'not culturally relevant'}};
+  const all = withClassifier(hand, tests, preds);
+  assert.equal(all.length, 4);
+  assert.equal(all[3]._isTest, true);
+  assert.equal(all[3]._pred.relevant, false);
+  assert.deepEqual(classifierCheck(all), {n: 2, right: 1, fp: 1, fn: 0, mae: null});
+  const d = prepare(all);
+  assert.deepEqual(d.values.get('t1').labeled, ['Classifier']);
+  assert.deepEqual(d.values.get('r2').check, ["Doesn't match"]);
+  assert.deepEqual(d.values.get('r3').check, []);
+  // list form with a predicted score
+  const b = withClassifier(hand, [], [{id: 'r3', predicted_score: 2.4}]);
+  assert.equal(b[2]._pred.relevant, false);
+});

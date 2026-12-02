@@ -2,7 +2,7 @@ import {useEffect, useRef} from 'react';
 import {motion} from 'framer-motion';
 import {cleanCuisine, crScore, titleCase} from '../lib/facets.js';
 import {formatMinutes} from '../lib/browse.js';
-import CrBadge from './CrBadge.jsx';
+import CrBadge, {PredBadge} from './CrBadge.jsx';
 import SaveButton from './SaveButton.jsx';
 
 export default function RecipeDetail({recipe: r, data, saved, onSave, onOpen, onClose}) {
@@ -20,7 +20,7 @@ export default function RecipeDetail({recipe: r, data, saved, onSave, onOpen, on
 
   return (
     <motion.div className="overlay" onClick={onClose} initial={{opacity: 0}} animate={{opacity: 1}} exit={{opacity: 0}}>
-      <motion.div ref={box} className={'sheet ' + (crScore(r) >= 3 ? 'sheet-cultural' : 'sheet-basic')} role="dialog" aria-modal="true" aria-labelledby="detail-title" tabIndex={-1}
+      <motion.div ref={box} className={'sheet ' + (r._isTest ? 'sheet-test' : crScore(r) >= 3 ? 'sheet-cultural' : 'sheet-basic')} role="dialog" aria-modal="true" aria-labelledby="detail-title" tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
         initial={{opacity: 0, y: 30, scale: .98}} animate={{opacity: 1, y: 0, scale: 1}} exit={{opacity: 0, y: 20}}
         transition={{type: 'spring', stiffness: 260, damping: 28}}>
@@ -41,8 +41,17 @@ export default function RecipeDetail({recipe: r, data, saved, onSave, onOpen, on
         </dl>
         <section>
           <h3>Cultural relevance</h3>
-          <CrBadge recipe={r} label="Cultural Relevance" />
+          {r._isTest ? <PredBadge recipe={r} /> : <CrBadge recipe={r} label="Cultural Relevance" />}
           {cr.reasoning && <p>{cr.reasoning}</p>}
+          {r._isTest && r._pred && (
+            <p>Test recipe, labeled by the classifier only. Yes/no classifier: {r._pred.relevant ? 'culturally relevant' : 'not culturally relevant'}.
+              {r._pred.score !== null && ` Score model: ${r._pred.score.toFixed(1)} out of 5 (a separate model, so the two can disagree).`}</p>
+          )}
+          {!r._isTest && r._pred && (
+            <p>Held-out recipe. Classifier said: {r._pred.relevant ? 'culturally relevant' : 'not culturally relevant'}
+              {(r._pred.relevant === crScore(r) >= 3) ? ', which matches your label.' : ', which does not match your label.'}
+              {r._pred.score !== null && ` Score model: ${r._pred.score.toFixed(1)}, yours: ${crScore(r)}.`}</p>
+          )}
         </section>
         {data.usedIn.has(r.id) && (
           <section>

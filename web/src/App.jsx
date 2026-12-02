@@ -2,7 +2,7 @@ import {useEffect, useMemo, useState} from 'react';
 import {AnimatePresence, MotionConfig} from 'framer-motion';
 import {FACETS} from './lib/facets.js';
 import {buildSearchIndex, searchRecipes} from './lib/search.js';
-import {prepare, filterRecipes, sortRecipes, readHash, writeHash, SORTS, defaultSort} from './lib/browse.js';
+import {prepare, withClassifier, classifierCheck, filterRecipes, sortRecipes, readHash, writeHash, SORTS, defaultSort} from './lib/browse.js';
 import {supabase} from './lib/supabase.js';
 import {local, loadRemote, saveRemote} from './lib/saved.js';
 import FacetPanel from './components/FacetPanel.jsx';
@@ -28,9 +28,16 @@ export default function App() {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    fetch('/recipes.json')
-      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then((recipes) => setData({...prepare(recipes), index: buildSearchIndex(recipes)}))
+    const optional = (url, empty) => fetch(url).then((r) => (r.ok ? r.json() : empty)).catch(() => empty);
+    Promise.all([
+      fetch('/recipes.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+      optional('/test_recipes.json', []),
+      optional('/predictions.json', {}),
+    ])
+      .then(([recipes, tests, preds]) => {
+        const all = withClassifier(recipes, tests, preds);
+        setData({...prepare(all), index: buildSearchIndex(all), check: classifierCheck(all)});
+      })
       .catch((e) => setError(`Could not load recipes.json (${e.message}).`));
   }, []);
 

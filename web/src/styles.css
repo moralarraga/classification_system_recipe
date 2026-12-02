@@ -183,6 +183,18 @@ a { color: var(--accent); }
 .card-btn.card-cultural .cr-dots i.on { background: var(--key-lime); }
 .card-btn.card-cultural .save-btn { color: var(--palm-shadow); }
 .card-btn.card-cultural .save-btn { background: var(--flax-linen); }
+/* Test recipes (labeled by the classifier): butter sun card, espresso text, palm shadow titles, aperol labels. */
+.card-btn.card-test {
+  --card-ink: var(--espresso);
+  --card-title: var(--palm-shadow);
+  --card-label: var(--aperol);
+  color: var(--card-ink);
+  background: var(--butter-sun);
+  border-color: var(--butter-sun);
+}
+.card-btn.card-test:hover { border-color: var(--aperol); }
+.card-btn.card-test .card-id { color: var(--espresso); }
+.card-btn.card-test .save-btn { color: var(--aperol); background: var(--seashell); }
 .card-btn:hover { border-color: var(--card-hover); transform: translateY(-1px); }
 .card-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; }
 .card-id { font-variant-numeric: tabular-nums; }
@@ -339,6 +351,24 @@ a { color: var(--accent); }
   --s-code: var(--flax-linen);
   background: var(--tangerine);
 }
+.sheet-test {            /* yellow card: test recipes */
+  --ink: var(--espresso);
+  --ink-2: var(--espresso);
+  --line: rgba(78, 54, 38, .3);
+  --s-title: var(--palm-shadow);
+  --s-label: var(--aperol);
+  --s-code: var(--espresso);
+  background: var(--butter-sun);
+}
+.sheet-test { color: var(--ink); border-color: transparent; }
+.sheet-test #detail-title { color: var(--s-title); }
+.sheet-test .detail-id { color: var(--s-code); }
+.sheet-test h3, .sheet-test .detail-facts dt { color: var(--s-label); font-weight: 700; }
+.sheet-test a { color: inherit; }
+.sheet-test .detail-facts { background: var(--seashell); border: 0; }
+.sheet-test .detail-facts dd { color: var(--espresso); }
+.sheet-test .save-btn { color: var(--aperol); background: var(--seashell); }
+.facet-stat { margin: 0 0 8px; font-size: 13px; white-space: pre-line; }
 .sheet-basic, .sheet-cultural { color: var(--ink); border-color: transparent; }
 .sheet-basic #detail-title, .sheet-cultural #detail-title { color: var(--s-title); }
 .sheet-basic .detail-id, .sheet-cultural .detail-id { color: var(--s-code); }

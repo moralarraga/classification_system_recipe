@@ -4,6 +4,43 @@
  */
 import {FACETS, crScore} from './facets.js';
 
+// Classifier predictions, in whatever shape the classifier writes them:
+// {id: "culturally relevant" | {label, score, ...}} or [{id, label|predicted|prediction, score?}, ...].
+function readPrediction(p) {
+  if (p == null) return null;
+  if (typeof p !== 'object') p = {label: p};
+  const raw = p.pred_yes_no ?? p.label ?? p.predicted ?? p.prediction ?? p.pred ?? p.predicted_label;
+  let score = p.score ?? p.predicted_score ?? p.pred_score ?? null;
+  score = score === null || score === '' ? null : Number(score);
+  let relevant;
+  if (typeof raw === 'boolean') relevant = raw;
+  else if (typeof raw === 'number') relevant = raw >= 3; // a predicted 0-5 score
+  else if (raw != null) relevant = !/not/i.test(String(raw)) && /relevant|yes|true|1/i.test(String(raw));
+  else if (score !== null) relevant = score >= 3;
+  else return null;
+  return {relevant, score: Number.isFinite(score) ? score : null};
+}
+
+// Adds the test recipes (marked _isTest) and attaches classifier predictions as r._pred.
+export function withClassifier(recipes, tests = [], preds = {}) {
+  const list = Array.isArray(preds) ? preds : Array.isArray(preds?.predictions) ? preds.predictions : null;
+  const map = list ? Object.fromEntries(list.map((p) => [p.id, p])) : (preds?.predictions || preds || {});
+  const all = [...recipes, ...tests.map((t) => ({...t, _isTest: true}))];
+  for (const r of all) { const p = readPrediction(map[r.id]); if (p) r._pred = p; }
+  return all;
+}
+
+// How the classifier did on the held-out (hand-labeled) recipes.
+export function classifierCheck(recipes) {
+  const held = recipes.filter((r) => r._pred && !r._isTest && crScore(r) !== null);
+  const right = held.filter((r) => r._pred.relevant === crScore(r) >= 3).length;
+  const fp = held.filter((r) => r._pred.relevant && crScore(r) < 3).length;
+  const fn = held.filter((r) => !r._pred.relevant && crScore(r) >= 3).length;
+  const mae = held.length && held.every((r) => r._pred.score !== null)
+    ? held.reduce((a, r) => a + Math.abs(r._pred.score - crScore(r)), 0) / held.length : null;
+  return {n: held.length, right, fp, fn, mae};
+}
+
 export function prepare(recipes, facets = FACETS) {
   const byId = new Map(recipes.map((r) => [r.id, r]));
   const usedIn = new Map();

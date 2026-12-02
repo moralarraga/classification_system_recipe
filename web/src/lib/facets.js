@@ -186,6 +186,27 @@ export const FACETS = [
     display: titleCase,
   },
   {
+    id: "labeled",
+    label: "Labeled By",
+    hint: "Hand-labeled: the 300 recipes you scored. Classifier: the 50 test recipes (yellow cards), labeled only by the classifier.",
+    values: (r) => [r._isTest ? "Classifier" : "Hand-labeled"],
+    order: ["Hand-labeled", "Classifier"],
+  },
+  {
+    id: "pred",
+    label: "Classifier Says",
+    hint: "The classifier's yes/no label, for the 30 held-out and 50 test recipes.",
+    values: (r) => (r._pred ? [r._pred.relevant ? "Culturally relevant" : "Not culturally relevant"] : []),
+    order: ["Culturally relevant", "Not culturally relevant"],
+  },
+  {
+    id: "check",
+    label: "Classifier Check",
+    hint: "Held-out recipes only: does the classifier's label match yours? (Your 3-5 = culturally relevant, 0-2 = not.)",
+    values: (r) => (r._pred && !r._isTest && crScore(r) !== null ? [r._pred.relevant === crScore(r) >= 3 ? "Matches your label" : "Doesn't match"] : []),
+    order: ["Matches your label", "Doesn't match"],
+  },
+  {
     id: "kind",
     label: "Recipe Type",
     hint: "Sub-recipes (crusts, sauces, stocks) are used inside another recipe.",

@@ -13,11 +13,21 @@ function Facet({f, data, state, onToggle}) {
   if (text) values = values.filter((v) => show(v).toLowerCase().includes(text));
   const limit = f.collapsedLimit || Infinity;
   const visible = expanded || text ? values : values.filter((v, i) => i < limit || sel.has(v));
+  if (!data.all[f.id].size) return null; // e.g. classifier facets before predictions exist
+  const ck = data.check;
 
   return (
     <section className={'facet' + (sel.size ? ' has-selection' : '')}>
       <h3>{f.label}</h3>
       {f.hint && <p className="facet-hint">{f.hint}</p>}
+      {f.id === 'check' && ck?.n > 0 && (
+        <p className="facet-stat">
+          <strong>{ck.right} of {ck.n} match ({Math.round(100 * ck.right / ck.n)}%).</strong>
+          {'\n'}Said relevant, you said not: {ck.fp}
+          {'\n'}Said not relevant, you said relevant: {ck.fn}
+          {ck.mae !== null && `\nScores are off by ${ck.mae.toFixed(2)} on average (0-5 scale).`}
+        </p>
+      )}
       {f.searchable && (
         <input type="search" className="facet-filter" value={find} onChange={(e) => setFind(e.target.value)}
           placeholder={`Find ${f.label.toLowerCase()}…`} aria-label={`Find a value in ${f.label}`} />
