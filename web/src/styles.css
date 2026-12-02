@@ -203,9 +203,9 @@ a { color: var(--accent); }
 }
 .card-btn.card-test-relevant .save-btn { background: var(--butter-sun); }
 .card-btn:hover { border-color: var(--card-hover); transform: translateY(-1px); }
-.card-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; }
+.card-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; }
 .card-id { font-variant-numeric: tabular-nums; }
-.card-top .cr { margin-left: auto; }
+.card-top .cr { margin-left: auto; gap: 4px; font-size: 11px; }
 .card-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .card-title { margin: 0; font: 700 22px/1.15 var(--font-display); color: var(--card-title); }
 .card-desc {
@@ -379,6 +379,14 @@ a { color: var(--accent); }
 .sheet-test-relevant .detail-facts { background: var(--butter-sun); }
 .sheet-test-relevant .save-btn { background: var(--butter-sun); }
 .pre-line { white-space: pre-line; }
+/* Held-out recipes: classifier yellow card + border in the hand-label color
+   (tangerine for 3-5, palm shadow for 0-2). */
+.card-btn.card-held { border-width: 4px; padding: 13px; }
+.card-btn.card-held.held-cultural, .card-btn.card-held.held-cultural:hover { border-color: var(--tangerine); }
+.card-btn.card-held.held-basic, .card-btn.card-held.held-basic:hover { border-color: var(--palm-shadow); }
+.sheet-held { border-style: solid; border-width: 6px; }
+.sheet-held.held-cultural { border-color: var(--tangerine); }
+.sheet-held.held-basic { border-color: var(--palm-shadow); }
 .facet-stat { margin: 0 0 8px; font-size: 13px; white-space: pre-line; }
 .sheet-basic, .sheet-cultural { color: var(--ink); border-color: transparent; }
 .sheet-basic #detail-title, .sheet-cultural #detail-title { color: var(--s-title); }
