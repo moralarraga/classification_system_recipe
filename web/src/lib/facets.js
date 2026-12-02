@@ -195,8 +195,8 @@ export const FACETS = [
   {
     id: "pred",
     label: "Classifier Says",
-    hint: "The classifier's yes/no label, for the 30 held-out and 50 test recipes.",
-    values: (r) => (r._pred ? [r._pred.relevant ? "Culturally relevant" : "Not culturally relevant"] : []),
+    hint: "The classifier's yes/no label for the 30 held-out recipes it never saw until the final test.",
+    values: (r) => (r._pred && !r._isTest ? [r._pred.relevant ? "Culturally relevant" : "Not culturally relevant"] : []),
     order: ["Culturally relevant", "Not culturally relevant"],
   },
   {
