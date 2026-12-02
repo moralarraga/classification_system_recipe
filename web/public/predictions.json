@@ -6,12 +6,8 @@
     "label_source": "classifier",
     "pred_score": 1.69,
     "pred_score_rounded": 2,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.139,
     "hand_score": 5,
-    "hand_yes_no": "culturally relevant",
-    "score_error": -3.31,
-    "yes_no_correct": false
+    "score_error": -3.31
   },
   {
     "id": "r0025",
@@ -20,12 +16,8 @@
     "label_source": "classifier",
     "pred_score": 5.0,
     "pred_score_rounded": 5,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.985,
     "hand_score": 5,
-    "hand_yes_no": "culturally relevant",
-    "score_error": 0.0,
-    "yes_no_correct": true
+    "score_error": 0.0
   },
   {
     "id": "r0027",
@@ -34,12 +26,8 @@
     "label_source": "classifier",
     "pred_score": 3.33,
     "pred_score_rounded": 3,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.803,
     "hand_score": 5,
-    "hand_yes_no": "culturally relevant",
-    "score_error": -1.67,
-    "yes_no_correct": true
+    "score_error": -1.67
   },
   {
     "id": "r0041",
@@ -48,12 +36,8 @@
     "label_source": "classifier",
     "pred_score": 3.46,
     "pred_score_rounded": 3,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.895,
     "hand_score": 5,
-    "hand_yes_no": "culturally relevant",
-    "score_error": -1.54,
-    "yes_no_correct": true
+    "score_error": -1.54
   },
   {
     "id": "r0062",
@@ -62,12 +46,8 @@
     "label_source": "classifier",
     "pred_score": 2.71,
     "pred_score_rounded": 3,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.492,
     "hand_score": 3,
-    "hand_yes_no": "culturally relevant",
-    "score_error": -0.29,
-    "yes_no_correct": false
+    "score_error": -0.29
   },
   {
     "id": "r0063",
@@ -76,12 +56,8 @@
     "label_source": "classifier",
     "pred_score": 4.7,
     "pred_score_rounded": 5,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.988,
     "hand_score": 5,
-    "hand_yes_no": "culturally relevant",
-    "score_error": -0.3,
-    "yes_no_correct": true
+    "score_error": -0.3
   },
   {
     "id": "r0116",
@@ -90,12 +66,8 @@
     "label_source": "classifier",
     "pred_score": 1.49,
     "pred_score_rounded": 1,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.165,
     "hand_score": 5,
-    "hand_yes_no": "culturally relevant",
-    "score_error": -3.51,
-    "yes_no_correct": false
+    "score_error": -3.51
   },
   {
     "id": "r0118",
@@ -104,12 +76,8 @@
     "label_source": "classifier",
     "pred_score": 1.96,
     "pred_score_rounded": 2,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.166,
     "hand_score": 4,
-    "hand_yes_no": "culturally relevant",
-    "score_error": -2.04,
-    "yes_no_correct": false
+    "score_error": -2.04
   },
   {
     "id": "r0123",
@@ -118,12 +86,8 @@
     "label_source": "classifier",
     "pred_score": 3.08,
     "pred_score_rounded": 3,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.781,
     "hand_score": 0,
-    "hand_yes_no": "not culturally relevant",
-    "score_error": 3.08,
-    "yes_no_correct": false
+    "score_error": 3.08
   },
   {
     "id": "r0141",
@@ -132,12 +96,8 @@
     "label_source": "classifier",
     "pred_score": 2.65,
     "pred_score_rounded": 3,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.295,
     "hand_score": 1,
-    "hand_yes_no": "not culturally relevant",
-    "score_error": 1.65,
-    "yes_no_correct": true
+    "score_error": 1.65
   },
   {
     "id": "r0156",
@@ -146,12 +106,8 @@
     "label_source": "classifier",
     "pred_score": 2.78,
     "pred_score_rounded": 3,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.846,
     "hand_score": 0,
-    "hand_yes_no": "not culturally relevant",
-    "score_error": 2.78,
-    "yes_no_correct": false
+    "score_error": 2.78
   },
   {
     "id": "r0159",
@@ -160,12 +116,8 @@
     "label_source": "classifier",
     "pred_score": 1.58,
     "pred_score_rounded": 2,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.125,
     "hand_score": 5,
-    "hand_yes_no": "culturally relevant",
-    "score_error": -3.42,
-    "yes_no_correct": false
+    "score_error": -3.42
   },
   {
     "id": "r0168",
@@ -174,12 +126,8 @@
     "label_source": "classifier",
     "pred_score": 1.87,
     "pred_score_rounded": 2,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.316,
     "hand_score": 2,
-    "hand_yes_no": "not culturally relevant",
-    "score_error": -0.13,
-    "yes_no_correct": true
+    "score_error": -0.13
   },
   {
     "id": "r0170",
@@ -188,12 +136,8 @@
     "label_source": "classifier",
     "pred_score": 2.58,
     "pred_score_rounded": 3,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.66,
     "hand_score": 2,
-    "hand_yes_no": "not culturally relevant",
-    "score_error": 0.58,
-    "yes_no_correct": false
+    "score_error": 0.58
   },
   {
     "id": "r0181",
@@ -202,12 +146,8 @@
     "label_source": "classifier",
     "pred_score": 1.08,
     "pred_score_rounded": 1,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.053,
     "hand_score": 1,
-    "hand_yes_no": "not culturally relevant",
-    "score_error": 0.08,
-    "yes_no_correct": true
+    "score_error": 0.08
   },
   {
     "id": "r0183",
@@ -216,12 +156,8 @@
     "label_source": "classifier",
     "pred_score": 3.81,
     "pred_score_rounded": 4,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.898,
     "hand_score": 4,
-    "hand_yes_no": "culturally relevant",
-    "score_error": -0.19,
-    "yes_no_correct": true
+    "score_error": -0.19
   },
   {
     "id": "r0186",
@@ -230,12 +166,8 @@
     "label_source": "classifier",
     "pred_score": 2.14,
     "pred_score_rounded": 2,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.12,
     "hand_score": 2,
-    "hand_yes_no": "not culturally relevant",
-    "score_error": 0.14,
-    "yes_no_correct": true
+    "score_error": 0.14
   },
   {
     "id": "r0191",
@@ -244,12 +176,8 @@
     "label_source": "classifier",
     "pred_score": 2.43,
     "pred_score_rounded": 2,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.071,
     "hand_score": 0,
-    "hand_yes_no": "not culturally relevant",
-    "score_error": 2.43,
-    "yes_no_correct": true
+    "score_error": 2.43
   },
   {
     "id": "r0192",
@@ -258,12 +186,8 @@
     "label_source": "classifier",
     "pred_score": 2.26,
     "pred_score_rounded": 2,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.313,
     "hand_score": 3,
-    "hand_yes_no": "culturally relevant",
-    "score_error": -0.74,
-    "yes_no_correct": false
+    "score_error": -0.74
   },
   {
     "id": "r0196",
@@ -272,12 +196,8 @@
     "label_source": "classifier",
     "pred_score": 1.63,
     "pred_score_rounded": 2,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.16,
     "hand_score": 0,
-    "hand_yes_no": "not culturally relevant",
-    "score_error": 1.63,
-    "yes_no_correct": true
+    "score_error": 1.63
   },
   {
     "id": "r0198",
@@ -286,12 +206,8 @@
     "label_source": "classifier",
     "pred_score": 1.95,
     "pred_score_rounded": 2,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.225,
     "hand_score": 2,
-    "hand_yes_no": "not culturally relevant",
-    "score_error": -0.05,
-    "yes_no_correct": true
+    "score_error": -0.05
   },
   {
     "id": "r0200",
@@ -300,12 +216,8 @@
     "label_source": "classifier",
     "pred_score": 1.86,
     "pred_score_rounded": 2,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.334,
     "hand_score": 2,
-    "hand_yes_no": "not culturally relevant",
-    "score_error": -0.14,
-    "yes_no_correct": true
+    "score_error": -0.14
   },
   {
     "id": "r0202",
@@ -314,12 +226,8 @@
     "label_source": "classifier",
     "pred_score": 2.99,
     "pred_score_rounded": 3,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.658,
     "hand_score": 4,
-    "hand_yes_no": "culturally relevant",
-    "score_error": -1.01,
-    "yes_no_correct": true
+    "score_error": -1.01
   },
   {
     "id": "r0222",
@@ -328,12 +236,8 @@
     "label_source": "classifier",
     "pred_score": 5.0,
     "pred_score_rounded": 5,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.993,
     "hand_score": 5,
-    "hand_yes_no": "culturally relevant",
-    "score_error": 0.0,
-    "yes_no_correct": true
+    "score_error": 0.0
   },
   {
     "id": "r0233",
@@ -342,12 +246,8 @@
     "label_source": "classifier",
     "pred_score": 2.19,
     "pred_score_rounded": 2,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.146,
     "hand_score": 5,
-    "hand_yes_no": "culturally relevant",
-    "score_error": -2.81,
-    "yes_no_correct": false
+    "score_error": -2.81
   },
   {
     "id": "r0255",
@@ -356,12 +256,8 @@
     "label_source": "classifier",
     "pred_score": 2.85,
     "pred_score_rounded": 3,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.398,
     "hand_score": 0,
-    "hand_yes_no": "not culturally relevant",
-    "score_error": 2.85,
-    "yes_no_correct": true
+    "score_error": 2.85
   },
   {
     "id": "r0257",
@@ -370,12 +266,8 @@
     "label_source": "classifier",
     "pred_score": 2.49,
     "pred_score_rounded": 2,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.899,
     "hand_score": 4,
-    "hand_yes_no": "culturally relevant",
-    "score_error": -1.51,
-    "yes_no_correct": true
+    "score_error": -1.51
   },
   {
     "id": "r0260",
@@ -384,12 +276,8 @@
     "label_source": "classifier",
     "pred_score": 3.0,
     "pred_score_rounded": 3,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.472,
     "hand_score": 5,
-    "hand_yes_no": "culturally relevant",
-    "score_error": -2.0,
-    "yes_no_correct": false
+    "score_error": -2.0
   },
   {
     "id": "r0274",
@@ -398,12 +286,8 @@
     "label_source": "classifier",
     "pred_score": 3.35,
     "pred_score_rounded": 3,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.974,
     "hand_score": 3,
-    "hand_yes_no": "culturally relevant",
-    "score_error": 0.35,
-    "yes_no_correct": true
+    "score_error": 0.35
   },
   {
     "id": "r0291",
@@ -412,12 +296,8 @@
     "label_source": "classifier",
     "pred_score": 1.21,
     "pred_score_rounded": 1,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.027,
     "hand_score": 2,
-    "hand_yes_no": "not culturally relevant",
-    "score_error": -0.79,
-    "yes_no_correct": true
+    "score_error": -0.79
   },
   {
     "id": "t0001",
@@ -426,10 +306,7 @@
     "label_source": "classifier",
     "pred_score": 3.15,
     "pred_score_rounded": 3,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.377,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0002",
@@ -438,10 +315,7 @@
     "label_source": "classifier",
     "pred_score": 3.62,
     "pred_score_rounded": 4,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.962,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0003",
@@ -450,10 +324,7 @@
     "label_source": "classifier",
     "pred_score": 4.24,
     "pred_score_rounded": 4,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.93,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0004",
@@ -462,10 +333,7 @@
     "label_source": "classifier",
     "pred_score": 3.59,
     "pred_score_rounded": 4,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.609,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0005",
@@ -474,10 +342,7 @@
     "label_source": "classifier",
     "pred_score": 2.43,
     "pred_score_rounded": 2,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.373,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0006",
@@ -486,10 +351,7 @@
     "label_source": "classifier",
     "pred_score": 2.16,
     "pred_score_rounded": 2,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.084,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0007",
@@ -498,10 +360,7 @@
     "label_source": "classifier",
     "pred_score": 1.26,
     "pred_score_rounded": 1,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.044,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0008",
@@ -510,10 +369,7 @@
     "label_source": "classifier",
     "pred_score": 4.66,
     "pred_score_rounded": 5,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.975,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0009",
@@ -522,10 +378,7 @@
     "label_source": "classifier",
     "pred_score": 2.76,
     "pred_score_rounded": 3,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.694,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0010",
@@ -534,10 +387,7 @@
     "label_source": "classifier",
     "pred_score": 3.78,
     "pred_score_rounded": 4,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.405,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0011",
@@ -546,10 +396,7 @@
     "label_source": "classifier",
     "pred_score": 4.53,
     "pred_score_rounded": 5,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.897,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0012",
@@ -558,10 +405,7 @@
     "label_source": "classifier",
     "pred_score": 4.5,
     "pred_score_rounded": 5,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.984,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0013",
@@ -570,10 +414,7 @@
     "label_source": "classifier",
     "pred_score": 2.29,
     "pred_score_rounded": 2,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.334,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0014",
@@ -582,10 +423,7 @@
     "label_source": "classifier",
     "pred_score": 2.15,
     "pred_score_rounded": 2,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.229,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0015",
@@ -594,10 +432,7 @@
     "label_source": "classifier",
     "pred_score": 0.0,
     "pred_score_rounded": 0,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.001,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0016",
@@ -606,10 +441,7 @@
     "label_source": "classifier",
     "pred_score": 1.89,
     "pred_score_rounded": 2,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.305,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0017",
@@ -618,10 +450,7 @@
     "label_source": "classifier",
     "pred_score": 3.67,
     "pred_score_rounded": 4,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.94,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0018",
@@ -630,10 +459,7 @@
     "label_source": "classifier",
     "pred_score": 2.17,
     "pred_score_rounded": 2,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.132,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0019",
@@ -642,10 +468,7 @@
     "label_source": "classifier",
     "pred_score": 3.62,
     "pred_score_rounded": 4,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.926,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0020",
@@ -654,10 +477,7 @@
     "label_source": "classifier",
     "pred_score": 1.76,
     "pred_score_rounded": 2,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.193,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0021",
@@ -666,10 +486,7 @@
     "label_source": "classifier",
     "pred_score": 4.23,
     "pred_score_rounded": 4,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.991,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0022",
@@ -678,10 +495,7 @@
     "label_source": "classifier",
     "pred_score": 3.52,
     "pred_score_rounded": 4,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.735,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0023",
@@ -690,10 +504,7 @@
     "label_source": "classifier",
     "pred_score": 2.02,
     "pred_score_rounded": 2,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.273,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0024",
@@ -702,10 +513,7 @@
     "label_source": "classifier",
     "pred_score": 3.94,
     "pred_score_rounded": 4,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.914,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0025",
@@ -714,10 +522,7 @@
     "label_source": "classifier",
     "pred_score": 2.85,
     "pred_score_rounded": 3,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.308,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0026",
@@ -726,10 +531,7 @@
     "label_source": "classifier",
     "pred_score": 2.93,
     "pred_score_rounded": 3,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.505,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0027",
@@ -738,10 +540,7 @@
     "label_source": "classifier",
     "pred_score": 4.48,
     "pred_score_rounded": 4,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.987,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0028",
@@ -750,10 +549,7 @@
     "label_source": "classifier",
     "pred_score": 4.17,
     "pred_score_rounded": 4,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.957,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0029",
@@ -762,10 +558,7 @@
     "label_source": "classifier",
     "pred_score": 2.98,
     "pred_score_rounded": 3,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.533,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0030",
@@ -774,10 +567,7 @@
     "label_source": "classifier",
     "pred_score": 3.52,
     "pred_score_rounded": 4,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.718,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0031",
@@ -786,10 +576,7 @@
     "label_source": "classifier",
     "pred_score": 3.32,
     "pred_score_rounded": 3,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.696,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0032",
@@ -798,10 +585,7 @@
     "label_source": "classifier",
     "pred_score": 2.51,
     "pred_score_rounded": 3,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.163,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0033",
@@ -810,10 +594,7 @@
     "label_source": "classifier",
     "pred_score": 3.84,
     "pred_score_rounded": 4,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.919,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0034",
@@ -822,10 +603,7 @@
     "label_source": "classifier",
     "pred_score": 3.21,
     "pred_score_rounded": 3,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.866,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0035",
@@ -834,10 +612,7 @@
     "label_source": "classifier",
     "pred_score": 2.41,
     "pred_score_rounded": 2,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.344,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0036",
@@ -846,10 +621,7 @@
     "label_source": "classifier",
     "pred_score": 1.95,
     "pred_score_rounded": 2,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.093,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0037",
@@ -858,10 +630,7 @@
     "label_source": "classifier",
     "pred_score": 4.16,
     "pred_score_rounded": 4,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.991,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0038",
@@ -870,10 +639,7 @@
     "label_source": "classifier",
     "pred_score": 3.54,
     "pred_score_rounded": 4,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.928,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0039",
@@ -882,10 +648,7 @@
     "label_source": "classifier",
     "pred_score": 4.11,
     "pred_score_rounded": 4,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.775,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0040",
@@ -894,10 +657,7 @@
     "label_source": "classifier",
     "pred_score": 0.25,
     "pred_score_rounded": 0,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.016,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0041",
@@ -906,10 +666,7 @@
     "label_source": "classifier",
     "pred_score": 3.27,
     "pred_score_rounded": 3,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.454,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0042",
@@ -918,10 +675,7 @@
     "label_source": "classifier",
     "pred_score": 3.38,
     "pred_score_rounded": 3,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.596,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0043",
@@ -930,10 +684,7 @@
     "label_source": "classifier",
     "pred_score": 3.19,
     "pred_score_rounded": 3,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.406,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0044",
@@ -942,10 +693,7 @@
     "label_source": "classifier",
     "pred_score": 3.33,
     "pred_score_rounded": 3,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.563,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0045",
@@ -954,10 +702,7 @@
     "label_source": "classifier",
     "pred_score": 1.13,
     "pred_score_rounded": 1,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.088,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0046",
@@ -966,10 +711,7 @@
     "label_source": "classifier",
     "pred_score": 1.84,
     "pred_score_rounded": 2,
-    "pred_yes_no": "not culturally relevant",
-    "p_culturally_relevant": 0.12,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0047",
@@ -978,10 +720,7 @@
     "label_source": "classifier",
     "pred_score": 4.68,
     "pred_score_rounded": 5,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.953,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0048",
@@ -990,10 +729,7 @@
     "label_source": "classifier",
     "pred_score": 3.32,
     "pred_score_rounded": 3,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.937,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0049",
@@ -1002,10 +738,7 @@
     "label_source": "classifier",
     "pred_score": 3.78,
     "pred_score_rounded": 4,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.936,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   },
   {
     "id": "t0050",
@@ -1014,9 +747,6 @@
     "label_source": "classifier",
     "pred_score": 3.3,
     "pred_score_rounded": 3,
-    "pred_yes_no": "culturally relevant",
-    "p_culturally_relevant": 0.79,
-    "hand_score": null,
-    "hand_yes_no": null
+    "hand_score": null
   }
 ]

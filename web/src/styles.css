@@ -381,6 +381,9 @@ a { color: var(--accent); }
 .pre-line { white-space: pre-line; }
 /* Held-out recipes: classifier yellow card + border in the hand-label color
    (tangerine for 3-5, palm shadow for 0-2). */
+/* Dots on the yellow cards: espresso, since golden hour dots vanish on golden hour. */
+.card-btn.card-test .cr-dots i.on, .sheet-test .cr-dots i.on { background: var(--espresso); }
+.card-btn.card-test .cr-dots i:not(.on), .sheet-test .cr-dots i:not(.on) { background: rgba(78, 54, 38, .2); }
 .card-btn.card-held { border-width: 4px; padding: 13px; }
 .card-btn.card-held.held-cultural, .card-btn.card-held.held-cultural:hover { border-color: var(--tangerine); }
 .card-btn.card-held.held-basic, .card-btn.card-held.held-basic:hover { border-color: var(--palm-shadow); }

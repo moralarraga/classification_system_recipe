@@ -44,13 +44,12 @@ export default function RecipeDetail({recipe: r, data, saved, onSave, onOpen, on
           {r._isTest ? <PredBadge recipe={r} /> : <CrBadge recipe={r} label="Cultural Relevance" />}
           {cr.reasoning && <p>{cr.reasoning}</p>}
           {r._isTest && r._pred && (
-            <p>Test recipe, labeled by the classifier only. Yes/no classifier: {r._pred.relevant ? 'culturally relevant' : 'not culturally relevant'}.
-              {r._pred.score !== null && ` Score model: ${r._pred.score.toFixed(1)} out of 5 (a separate model, so the two can disagree).`}</p>
+            <p>Test recipe, scored by the classifier only. Classifier score: {r._pred.score.toFixed(1)} (rounded to {r._pred.rounded}).</p>
           )}
           {!r._isTest && r._pred && (
             <p className="pre-line">Held-out recipe.
-              {'\n'}Hand label: {crScore(r) >= 3 ? 'culturally relevant' : 'not culturally relevant'} ({crScore(r)})
-              {'\n'}Classifier: {r._pred.relevant ? 'culturally relevant' : 'not culturally relevant'}{r._pred.score !== null ? ` (score model: ${r._pred.score.toFixed(1)})` : ''}
+              {'\n'}Hand label: {crScore(r)}
+              {'\n'}Classifier score: {r._pred.score.toFixed(1)} (rounded to {r._pred.rounded})
               {'\n'}{r._pred.relevant === crScore(r) >= 3 ? 'Match' : 'Not match'}</p>
           )}
         </section>

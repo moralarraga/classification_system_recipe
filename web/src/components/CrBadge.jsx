@@ -13,9 +13,17 @@ export default function CrBadge({recipe, label = 'CR'}) {
   );
 }
 
-// Test recipes: the classifier's label instead of a hand score.
+// Test recipes: the classifier's 0-5 score (rounded) instead of a hand score.
 export function PredBadge({recipe: r}) {
   const p = r._pred;
   if (!p) return <span className="cr cr-none">Classifier: pending</span>;
-  return <span className="cr" title="The classifier's yes/no label">Classifier: {p.relevant ? 'Relevant' : 'Not relevant'}</span>;
+  const s = p.rounded;
+  return (
+    <span className={`cr cr-${s}`} title={`Classifier score ${p.score.toFixed(2)} of 5`}>
+      <span className="cr-dots" aria-hidden="true">
+        {[0, 1, 2, 3, 4].map((i) => <i key={i} className={i < s ? 'on' : undefined} />)}
+      </span>
+      <span>Classifier {s}</span>
+    </span>
+  );
 }

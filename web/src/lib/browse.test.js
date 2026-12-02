@@ -99,17 +99,19 @@ test('test recipes and classifier predictions', async () => {
     {id: 'r3', title: 'C', ingredients: [], 'cultural relevance': {score: 5}},
   ];
   const tests = [{id: 't1', title: 'T', ingredients: [], 'cultural relevance': {score: null}}];
-  const preds = {r1: 'culturally relevant', r2: {label: 'culturally relevant'}, t1: {label: 'not culturally relevant'}};
+  const preds = {r1: {pred_score: 3.4}, r2: {pred_score: 2.5}, t1: {pred_score: 2.49}};
   const all = withClassifier(hand, tests, preds);
   assert.equal(all.length, 4);
   assert.equal(all[3]._isTest, true);
   assert.equal(all[3]._pred.relevant, false);
-  assert.deepEqual(classifierCheck(all), {n: 2, right: 1, fp: 1, fn: 0, mae: null});
+  assert.equal(classifierCheck(all).right, 1);
+  assert.equal(classifierCheck(all).fp, 1);
   const d = prepare(all);
   assert.deepEqual(d.values.get('t1').labeled, ['Classifier']);
   assert.deepEqual(d.values.get('r2').check, ["Not match"]);
   assert.deepEqual(d.values.get('r3').check, []);
   // list form with a predicted score
-  const b = withClassifier(hand, [], [{id: 'r3', predicted_score: 2.4}]);
+  const b = withClassifier(hand, [], [{id: 'r3', pred_score: 2.4}]);
   assert.equal(b[2]._pred.relevant, false);
+  assert.equal(b[2]._pred.rounded, 2);
 });

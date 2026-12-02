@@ -4,21 +4,18 @@
  */
 import {FACETS, crScore} from './facets.js';
 
-// Classifier predictions, in whatever shape the classifier writes them:
-// {id: "culturally relevant" | {label, score, ...}} or [{id, label|predicted|prediction, score?}, ...].
+// Classifier predictions from the 0-5 score model: {id: {pred_score}} or [{id, pred_score}, ...].
+// The score is rounded half up to a whole number (2.5 -> 3), and 3-5 counts as
+// culturally relevant, the same split as the hand labels.
 function readPrediction(p) {
   if (p == null) return null;
-  if (typeof p !== 'object') p = {label: p};
-  const raw = p.pred_yes_no ?? p.label ?? p.predicted ?? p.prediction ?? p.pred ?? p.predicted_label;
-  let score = p.score ?? p.predicted_score ?? p.pred_score ?? null;
-  score = score === null || score === '' ? null : Number(score);
-  let relevant;
-  if (typeof raw === 'boolean') relevant = raw;
-  else if (typeof raw === 'number') relevant = raw >= 3; // a predicted 0-5 score
-  else if (raw != null) relevant = !/not/i.test(String(raw)) && /relevant|yes|true|1/i.test(String(raw));
-  else if (score !== null) relevant = score >= 3;
-  else return null;
-  return {relevant, score: Number.isFinite(score) ? score : null};
+  if (typeof p !== 'object') p = {pred_score: p};
+  const raw = p.pred_score ?? p.score ?? p.predicted_score;
+  if (raw === null || raw === undefined || raw === '') return null;
+  const score = Number(raw);
+  if (!Number.isFinite(score)) return null;
+  const rounded = Math.min(5, Math.max(0, Math.floor(score + 0.5)));
+  return {score, rounded, relevant: rounded >= 3};
 }
 
 // Adds the test recipes (marked _isTest) and attaches classifier predictions as r._pred.
