@@ -188,7 +188,7 @@ export const FACETS = [
   {
     id: "labeled",
     label: "Labeled By",
-    hint: "Hand-labeled: the 300 recipes you scored. Classifier: the 50 test recipes, labeled only by the classifier (golden hour = relevant, butter sun = not).",
+    hint: "Hand-labeled: the 300 recipes scored by hand. Classifier: the 50 test recipes, labeled only by the classifier (golden hour = relevant, butter sun = not).",
     values: (r) => [r._isTest ? "Classifier" : "Hand-labeled"],
     order: ["Hand-labeled", "Classifier"],
   },

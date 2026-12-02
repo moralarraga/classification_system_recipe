@@ -378,6 +378,7 @@ a { color: var(--accent); }
 .sheet-test-relevant { --s-label: var(--espresso); background: var(--golden-hour); }
 .sheet-test-relevant .detail-facts { background: var(--butter-sun); }
 .sheet-test-relevant .save-btn { background: var(--butter-sun); }
+.pre-line { white-space: pre-line; }
 .facet-stat { margin: 0 0 8px; font-size: 13px; white-space: pre-line; }
 .sheet-basic, .sheet-cultural { color: var(--ink); border-color: transparent; }
 .sheet-basic #detail-title, .sheet-cultural #detail-title { color: var(--s-title); }

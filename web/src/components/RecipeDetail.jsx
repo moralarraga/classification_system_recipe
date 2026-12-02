@@ -48,9 +48,10 @@ export default function RecipeDetail({recipe: r, data, saved, onSave, onOpen, on
               {r._pred.score !== null && ` Score model: ${r._pred.score.toFixed(1)} out of 5 (a separate model, so the two can disagree).`}</p>
           )}
           {!r._isTest && r._pred && (
-            <p>Held-out recipe. Classifier said: {r._pred.relevant ? 'culturally relevant' : 'not culturally relevant'}
-              {(r._pred.relevant === crScore(r) >= 3) ? ', which matches your label.' : ', which does not match your label.'}
-              {r._pred.score !== null && ` Score model: ${r._pred.score.toFixed(1)}, yours: ${crScore(r)}.`}</p>
+            <p className="pre-line">Held-out recipe.
+              {'\n'}Hand label: {crScore(r) >= 3 ? 'culturally relevant' : 'not culturally relevant'} ({crScore(r)})
+              {'\n'}Classifier: {r._pred.relevant ? 'culturally relevant' : 'not culturally relevant'}{r._pred.score !== null ? ` (score model: ${r._pred.score.toFixed(1)})` : ''}
+              {'\n'}{r._pred.relevant === crScore(r) >= 3 ? 'Match' : 'Not match'}</p>
           )}
         </section>
         {data.usedIn.has(r.id) && (
