@@ -22,10 +22,8 @@ function Facet({f, data, state, onToggle}) {
       {f.hint && <p className="facet-hint">{f.hint}</p>}
       {f.id === 'check' && ck?.n > 0 && (
         <p className="facet-stat">
-          <strong>{ck.right} of {ck.n} match ({Math.round(100 * ck.right / ck.n)}%).</strong>
-          {'\n'}Said relevant, you said not: {ck.fp}
-          {'\n'}Said not relevant, you said relevant: {ck.fn}
-          {ck.mae !== null && `\nScores are off by ${ck.mae.toFixed(2)} on average (0-5 scale).`}
+          {ck.right}/{ck.n} match ({Math.round(100 * ck.right / ck.n)}% accuracy)
+          {ck.mae !== null && `\nScores are off by ${ck.mae.toFixed(2)} points on average`}
         </p>
       )}
       {f.searchable && (

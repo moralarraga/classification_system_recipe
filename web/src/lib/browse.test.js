@@ -107,7 +107,7 @@ test('test recipes and classifier predictions', async () => {
   assert.deepEqual(classifierCheck(all), {n: 2, right: 1, fp: 1, fn: 0, mae: null});
   const d = prepare(all);
   assert.deepEqual(d.values.get('t1').labeled, ['Classifier']);
-  assert.deepEqual(d.values.get('r2').check, ["Doesn't match"]);
+  assert.deepEqual(d.values.get('r2').check, ["Not match"]);
   assert.deepEqual(d.values.get('r3').check, []);
   // list form with a predicted score
   const b = withClassifier(hand, [], [{id: 'r3', predicted_score: 2.4}]);

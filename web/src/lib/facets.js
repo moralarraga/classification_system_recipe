@@ -202,9 +202,9 @@ export const FACETS = [
   {
     id: "check",
     label: "Classifier Check",
-    hint: "Held-out recipes only: does the classifier's label match yours? (Your 3-5 = culturally relevant, 0-2 = not.)",
-    values: (r) => (r._pred && !r._isTest && crScore(r) !== null ? [r._pred.relevant === crScore(r) >= 3 ? "Matches your label" : "Doesn't match"] : []),
-    order: ["Matches your label", "Doesn't match"],
+    hint: "Held-out recipes only. Does the classifier and hand label match?\nWhere 3 - 5: culturally relevant and 0 - 2: not culturally relevant",
+    values: (r) => (r._pred && !r._isTest && crScore(r) !== null ? [r._pred.relevant === crScore(r) >= 3 ? "Match" : "Not match"] : []),
+    order: ["Match", "Not match"],
   },
   {
     id: "kind",
