@@ -9,7 +9,7 @@ export default function RecipeCard({recipe: r, saved, onOpen, onSave}) {
   const origin = c.countries.length ? c.countries.join(', ') : c.regions.join(', ');
   return (
     <motion.li className="card" layout="position" initial={{opacity: 0, y: 8}} animate={{opacity: 1, y: 0}} transition={{duration: .2}}>
-      <div className={'card-btn' + (r._isTest ? ' card-test' : crScore(r) >= 3 ? ' card-cultural' : '')} role="button" tabIndex={0} onClick={onOpen}
+      <div className={'card-btn' + (r._isTest ? ' card-test' + (r._pred?.relevant ? ' card-test-relevant' : '') : crScore(r) >= 3 ? ' card-cultural' : '')} role="button" tabIndex={0} onClick={onOpen}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(); } }}>
         <div className="card-top">
           <span className="card-id">{r.id}</span>

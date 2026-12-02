@@ -20,7 +20,7 @@ export default function RecipeDetail({recipe: r, data, saved, onSave, onOpen, on
 
   return (
     <motion.div className="overlay" onClick={onClose} initial={{opacity: 0}} animate={{opacity: 1}} exit={{opacity: 0}}>
-      <motion.div ref={box} className={'sheet ' + (r._isTest ? 'sheet-test' : crScore(r) >= 3 ? 'sheet-cultural' : 'sheet-basic')} role="dialog" aria-modal="true" aria-labelledby="detail-title" tabIndex={-1}
+      <motion.div ref={box} className={'sheet ' + (r._isTest ? 'sheet-test' + (r._pred?.relevant ? ' sheet-test-relevant' : '') : crScore(r) >= 3 ? 'sheet-cultural' : 'sheet-basic')} role="dialog" aria-modal="true" aria-labelledby="detail-title" tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
         initial={{opacity: 0, y: 30, scale: .98}} animate={{opacity: 1, y: 0, scale: 1}} exit={{opacity: 0, y: 20}}
         transition={{type: 'spring', stiffness: 260, damping: 28}}>

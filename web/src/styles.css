@@ -195,6 +195,13 @@ a { color: var(--accent); }
 .card-btn.card-test:hover { border-color: var(--aperol); }
 .card-btn.card-test .card-id { color: var(--espresso); }
 .card-btn.card-test .save-btn { color: var(--aperol); background: var(--seashell); }
+/* Classifier says culturally relevant: golden hour card (butter sun stays for "not relevant"). */
+.card-btn.card-test-relevant {
+  --card-label: var(--espresso);
+  background: var(--golden-hour);
+  border-color: var(--golden-hour);
+}
+.card-btn.card-test-relevant .save-btn { background: var(--butter-sun); }
 .card-btn:hover { border-color: var(--card-hover); transform: translateY(-1px); }
 .card-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; }
 .card-id { font-variant-numeric: tabular-nums; }
@@ -368,6 +375,9 @@ a { color: var(--accent); }
 .sheet-test .detail-facts { background: var(--seashell); border: 0; }
 .sheet-test .detail-facts dd { color: var(--espresso); }
 .sheet-test .save-btn { color: var(--aperol); background: var(--seashell); }
+.sheet-test-relevant { --s-label: var(--espresso); background: var(--golden-hour); }
+.sheet-test-relevant .detail-facts { background: var(--butter-sun); }
+.sheet-test-relevant .save-btn { background: var(--butter-sun); }
 .facet-stat { margin: 0 0 8px; font-size: 13px; white-space: pre-line; }
 .sheet-basic, .sheet-cultural { color: var(--ink); border-color: transparent; }
 .sheet-basic #detail-title, .sheet-cultural #detail-title { color: var(--s-title); }
