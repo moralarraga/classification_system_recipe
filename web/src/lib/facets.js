@@ -214,3 +214,7 @@ export const FACETS = [
     order: ["Main recipe", "Sub-recipe"],
   },
 ];
+
+// Sidebar order (Lilia, 12/2): classifier facets right after Cultural Relevance.
+const ORDER = ["cr", "labeled", "check", "pred", "region", "country", "time", "ingredient", "stype", "site", "kind"];
+FACETS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
