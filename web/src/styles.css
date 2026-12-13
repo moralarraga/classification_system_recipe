@@ -78,6 +78,18 @@ a { color: var(--accent); }
   border: 1px solid var(--line); border-radius: var(--radius);
 }
 .search input::placeholder { color: #7A6553; }
+/* BM25 / RAG toggle: butter sun buttons, the chosen one palm shadow with butter sun text */
+.search-mode { display: flex; flex: none; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.search-mode button {
+  padding: 10px 12px;
+  font: 700 14px var(--font);
+  color: var(--btn-ink); background: var(--btn-bg);
+  border: 0; cursor: pointer;
+}
+.search-mode button + button { border-left: 1px solid var(--line); }
+.search-mode button[aria-pressed="true"] { color: var(--butter-sun); background: var(--palm-shadow); }
+.search-mode button:hover { color: var(--aperol); }
+.search-mode button[aria-pressed="true"]:hover { color: var(--butter-sun); }
 /* All buttons: seashell background, aperol text */
 .primary {
   padding: 10px 18px;
@@ -409,3 +421,10 @@ a { color: var(--accent); }
 .sheet-cultural .detail-facts { background: var(--butter-sun); border: 0; }
 .sheet-cultural .detail-facts dt { color: var(--palm-shadow); }
 .sheet-cultural .detail-facts dd { color: var(--espresso); }
+
+/* Phones: BM25 / RAG toggle on its own row above the search box */
+@media (max-width: 560px) {
+  .search { flex-wrap: wrap; }
+  .search-mode { width: 100%; }
+  .search-mode button { flex: 1; }
+}

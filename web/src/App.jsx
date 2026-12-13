@@ -1,7 +1,8 @@
-import {useEffect, useMemo, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import {AnimatePresence, MotionConfig} from 'framer-motion';
 import {FACETS} from './lib/facets.js';
 import {buildSearchIndex, searchRecipes} from './lib/search.js';
+import {loadRagIndex, ragSearch} from './lib/rag.js';
 import {prepare, withClassifier, classifierCheck, filterRecipes, sortRecipes, readHash, writeHash, SORTS, defaultSort} from './lib/browse.js';
 import {supabase} from './lib/supabase.js';
 import {local, loadRemote, saveRemote} from './lib/saved.js';
@@ -26,6 +27,10 @@ export default function App() {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [saved, setSaved] = useState(local.get);
   const [user, setUser] = useState(null);
+  // Search mode: 'bm25' (keyword) or 'rag' (embedding retrieval from the RAG notebook).
+  const [mode, setMode] = useState(() => localStorage.getItem('searchMode') || 'bm25');
+  const [rag, setRag] = useState({query: null, scores: null, status: ''});
+  const ragIndex = useRef(null);
 
   useEffect(() => {
     const optional = (url, empty) => fetch(url).then((r) => (r.ok ? r.json() : empty)).catch(() => empty);
@@ -89,7 +94,24 @@ export default function App() {
     setSort((s) => (s === defaultSort(query) ? defaultSort(q) : s));
   };
 
-  const scores = useMemo(() => (data && query ? searchRecipes(data.index, query) : null), [data, query]);
+  useEffect(() => localStorage.setItem('searchMode', mode), [mode]);
+  // RAG search runs in the background (the model loads the first time it is used).
+  useEffect(() => {
+    if (mode !== 'rag' || !data || !query) return;
+    let live = true;
+    const status = (msg) => live && setRag({query, scores: null, status: msg});
+    ragIndex.current ||= loadRagIndex(data.recipes, status).catch((e) => { ragIndex.current = null; throw e; });
+    ragIndex.current
+      .then((index) => { status('Searching…'); return ragSearch(index, query); })
+      .then((scores) => live && setRag({query, scores, status: ''}))
+      .catch((e) => status(`RAG search failed (${e.message}).`));
+    return () => { live = false; };
+  }, [mode, data, query]);
+
+  const bm25 = useMemo(() => (data && query ? searchRecipes(data.index, query) : null), [data, query]);
+  const ragWaiting = mode === 'rag' && query && !(rag.query === query && rag.scores);
+  const scores = useMemo(() => (mode === 'bm25' || !query ? bm25 : ragWaiting ? new Map() : rag.scores),
+    [mode, query, bm25, ragWaiting, rag.scores]);
   const state = {selected, scores, savedOnly, saved};
   const results = useMemo(() => (data ? sortRecipes(filterRecipes(data, state), sort, scores) : []),
     [data, selected, scores, savedOnly, saved, sort]);
@@ -107,7 +129,7 @@ export default function App() {
   const clearAll = () => { setSelected({}); setSearch(''); setDraft(''); setSavedOnly(false); reset(); };
 
   const chips = [];
-  if (query) chips.push({key: 'q', label: `Search: “${query}”`, remove: () => { setSearch(''); setDraft(''); }});
+  if (query) chips.push({key: 'q', label: `${mode === 'rag' ? 'RAG' : 'BM25'} search: “${query}”`, remove: () => { setSearch(''); setDraft(''); }});
   if (savedOnly) chips.push({key: 'saved', label: 'Saved only', remove: () => setSavedOnly(false)});
   for (const f of FACETS) for (const v of selected[f.id] || []) {
     chips.push({key: f.id + v, facet: f.label, label: f.display ? f.display(v) : v, remove: () => toggle(f.id, v)});
@@ -127,8 +149,13 @@ export default function App() {
           <p className="tagline">A faceted collection of {data ? data.recipes.length : '…'} recipes</p>
         </div>
         <form className="search" role="search" onSubmit={(e) => { e.preventDefault(); setSearch(draft.trim()); reset(); }}>
+          <div className="search-mode" role="group" aria-label="Search type">
+            {[['bm25', 'BM25', 'Keyword search (BM25)'], ['rag', 'RAG', 'Meaning search (RAG embeddings)']].map(([m, label, title]) => (
+              <button key={m} type="button" title={title} aria-pressed={mode === m} onClick={() => setMode(m)}>{label}</button>
+            ))}
+          </div>
           <label htmlFor="q" className="sr-only">Search recipes</label>
-          <input id="q" type="search" value={draft} placeholder="Search titles, ingredients, steps…" autoComplete="off"
+          <input id="q" type="search" value={draft} placeholder={mode === 'rag' ? 'Ask, e.g. “easy vegan dinner”…' : 'Search titles, ingredients, steps…'} autoComplete="off"
             onChange={(e) => { setDraft(e.target.value); if (!e.target.value) setSearch(''); }} />
           <button type="submit" className="primary">Search</button>
         </form>
@@ -153,7 +180,7 @@ export default function App() {
         <main className="results">
           <div className="results-bar">
             <p className="result-count" aria-live="polite">
-              {error || (data ? `${results.length} recipe${results.length === 1 ? '' : 's'}${results.length === data.recipes.length ? '' : ` of ${data.recipes.length}`}` : 'Loading…')}
+              {error || (ragWaiting ? (rag.query === query && rag.status) || 'Loading RAG search…' : data ? `${results.length} recipe${results.length === 1 ? '' : 's'}${results.length === data.recipes.length ? '' : ` of ${data.recipes.length}`}` : 'Loading…')}
             </p>
             <label className="sort">Sort
               <select value={sort} onChange={(e) => setSort(e.target.value)}>
@@ -179,7 +206,7 @@ export default function App() {
               <RecipeCard key={r.id} recipe={r} saved={saved.has(r.id)} onOpen={() => setOpenId(r.id)} onSave={() => toggleSaved(r.id)} />
             ))}
           </ol>
-          {data && results.length === 0 && <p className="empty-state">No recipes match. Try removing a filter.</p>}
+          {data && !ragWaiting && results.length === 0 && <p className="empty-state">No recipes match. Try removing a filter.</p>}
           {results.length > shown && (
             <button type="button" className="primary more-btn" onClick={() => setShown((n) => n + PAGE)}>
               Show more recipes ({results.length - shown} left)
