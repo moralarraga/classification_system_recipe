@@ -33,6 +33,20 @@ This took the facet from 1,111 distinct ingredient names to 884 groups.
 ## Search
 `src/lib/search.js` is BM25 (k1 = 1.2, b = 0.75; title counted x3, ingredient items x2). Match these to the IR evaluation if it uses other settings.
 
+### RAG search (toggle next to the search box)
+`src/lib/rag.js` is the retrieval part of the RAG notebook: each recipe becomes the notebook's text (title, description,
+ingredients, steps, times, servings, cultural relevance), split into passages of at most 200 words, embedded with
+all-mpnet-base-v2 and searched by exact dot product (like `faiss.IndexFlatIP`). Recipes are ranked by their best
+passage and the top 20 are shown. No LLM answer is generated. The query is embedded in the visitor's browser with
+transformers.js (`Xenova/all-mpnet-base-v2`, about 110 MB, downloaded from Hugging Face the first time and then cached).
+
+Precompute the passage embeddings with the notebook's Python code (needs `pip install sentence-transformers numpy`):
+
+    python scripts/build_rag_index.py
+
+This writes `public/rag/passages.json` and `public/rag/embeddings.bin`; commit both. Re-run it when the recipe files change.
+Without these files the browser embeds all passages itself the first time RAG is used, which is slow.
+
 ## Saved recipes + accounts (Supabase, optional)
 The heart button saves a recipe in the browser. To sync saved recipes across devices:
 1. Create a free project at supabase.com.
