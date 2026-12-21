@@ -1,13 +1,16 @@
 import {useState} from 'react';
 import {FACETS} from '../lib/facets.js';
 import {facetCounts, facetValueList} from '../lib/browse.js';
+import {useT} from '../lib/i18n.js';
 
 function Facet({f, data, state, onToggle}) {
+  const t = useT();
   const [expanded, setExpanded] = useState(false);
   const [find, setFind] = useState('');
   const sel = state.selected[f.id] || new Set();
   const counts = facetCounts(data, state, f);
-  const show = (v) => (f.display ? f.display(v) : v);
+  const show = (v) => t.value(f, v);
+  const label = t.facet(f), hint = t.facet(f, 'hint');
   let values = facetValueList(data, f, counts, sel);
   const text = find.trim().toLowerCase();
   if (text) values = values.filter((v) => show(v).toLowerCase().includes(text));
@@ -18,17 +21,17 @@ function Facet({f, data, state, onToggle}) {
 
   return (
     <section className={'facet' + (sel.size ? ' has-selection' : '')}>
-      <h3>{f.label}</h3>
-      {f.hint && <p className="facet-hint">{f.hint}</p>}
+      <h3>{label}</h3>
+      {hint && <p className="facet-hint">{hint}</p>}
       {f.id === 'check' && ck?.n > 0 && (
         <p className="facet-stat">
-          {ck.right}/{ck.n} match ({Math.round(100 * ck.right / ck.n)}% accuracy)
-          {ck.mae !== null && `\nScores are off by ${ck.mae.toFixed(2)} points on average`}
+          {t('checkStat', ck.right, ck.n, Math.round(100 * ck.right / ck.n))}
+          {ck.mae !== null && `\n${t('checkMae', ck.mae.toFixed(2))}`}
         </p>
       )}
       {f.searchable && (
         <input type="search" className="facet-filter" value={find} onChange={(e) => setFind(e.target.value)}
-          placeholder={`Find ${f.label.toLowerCase()}…`} aria-label={`Find a value in ${f.label}`} />
+          placeholder={t('find', label)} aria-label={t('findIn', label)} />
       )}
       <ul className="facet-values">
         {visible.map((v) => {
@@ -43,7 +46,7 @@ function Facet({f, data, state, onToggle}) {
       </ul>
       {!text && values.length > limit && (
         <button type="button" className="link-btn" onClick={() => setExpanded((e) => !e)}>
-          {expanded ? 'Show fewer' : `Show all ${values.length}`}
+          {expanded ? t('showFewer') : t('showAll', values.length)}
         </button>
       )}
     </section>
