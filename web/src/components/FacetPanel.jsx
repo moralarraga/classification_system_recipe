@@ -12,8 +12,10 @@ function Facet({f, data, state, onToggle}) {
   const show = (v) => t.value(f, v);
   const label = t.facet(f), hint = t.facet(f, 'hint');
   let values = facetValueList(data, f, counts, sel);
-  const text = find.trim().toLowerCase();
-  if (text) values = values.filter((v) => show(v).toLowerCase().includes(text));
+  // Ignore accents so "azucar" finds "Azúcar".
+  const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const text = fold(find.trim());
+  if (text) values = values.filter((v) => fold(show(v)).includes(text));
   const limit = f.collapsedLimit || Infinity;
   const visible = expanded || text ? values : values.filter((v, i) => i < limit || sel.has(v));
   if (!data.all[f.id].size) return null; // e.g. classifier facets before predictions exist
