@@ -10,6 +10,8 @@ import FacetPanel from './components/FacetPanel.jsx';
 import RecipeCard from './components/RecipeCard.jsx';
 import RecipeDetail from './components/RecipeDetail.jsx';
 import Account from './components/Account.jsx';
+import LanguageSwitch from './components/LanguageSwitch.jsx';
+import {LangContext, makeT, localizeRecipes, setIngredientNames, SPANISH_STOPWORDS} from './lib/i18n.js';
 
 const PAGE = 30;
 const initial = readHash(location.hash);
@@ -31,6 +33,11 @@ export default function App() {
   const [mode, setMode] = useState(() => localStorage.getItem('searchMode') || 'bm25');
   const [rag, setRag] = useState({query: null, scores: null, status: ''});
   const ragIndex = useRef(null);
+  // Language: 'en' or 'es'. Spanish recipe text is loaded the first time it is picked.
+  const [lang, setLang] = useState(() => (localStorage.getItem('lang') === 'es' ? 'es' : 'en'));
+  const [esData, setEsData] = useState(null);
+  const [esError, setEsError] = useState(false);
+  const t = useMemo(() => makeT(lang), [lang, esData]);
 
   useEffect(() => {
     const optional = (url, empty) => fetch(url).then((r) => (r.ok ? r.json() : empty)).catch(() => empty);
@@ -43,8 +50,29 @@ export default function App() {
         const all = withClassifier(recipes, tests, preds);
         setData({...prepare(all), index: buildSearchIndex(all), check: classifierCheck(all)});
       })
-      .catch((e) => setError(`Could not load recipes.json (${e.message}).`));
+      .catch((e) => setError(e.message));
   }, []);
+
+  useEffect(() => {
+    localStorage.setItem('lang', lang);
+    document.documentElement.lang = lang;
+    document.title = t('siteTitle');
+  }, [lang, t]);
+  // Spanish: the same recipes with the translated text swapped in, and a Spanish search index.
+  useEffect(() => {
+    if (lang !== 'es' || !data || esData || esError) return;
+    Promise.all([
+      fetch('/es/recipes.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+      fetch('/es/ingredients.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+    ])
+      .then(([text, ingredients]) => {
+        setIngredientNames(ingredients);
+        const all = localizeRecipes(data.recipes, text);
+        setEsData({...prepare(all), index: buildSearchIndex(all, SPANISH_STOPWORDS), check: data.check});
+      })
+      .catch(() => setEsError(true)); // stay in English text if the Spanish file is missing
+  }, [lang, data, esData, esError]);
+  const view = lang === 'es' && esData ? esData : data;
 
   // Accounts (optional): same pattern as the FE project.
   useEffect(() => {
@@ -97,7 +125,7 @@ export default function App() {
   useEffect(() => localStorage.setItem('searchMode', mode), [mode]);
   // RAG search runs in the background (the model loads the first time it is used).
   useEffect(() => {
-    if (mode !== 'rag' || !data || !query) return;
+    if (mode !== 'rag' || !data || !query) return; // RAG embeddings are English, so it always uses the English text
     let live = true;
     const status = (msg) => live && setRag({query, scores: null, status: msg});
     ragIndex.current ||= loadRagIndex(data.recipes, status).catch((e) => { ragIndex.current = null; throw e; });
@@ -108,13 +136,13 @@ export default function App() {
     return () => { live = false; };
   }, [mode, data, query]);
 
-  const bm25 = useMemo(() => (data && query ? searchRecipes(data.index, query) : null), [data, query]);
+  const bm25 = useMemo(() => (view && query ? searchRecipes(view.index, query) : null), [view, query]);
   const ragWaiting = mode === 'rag' && query && !(rag.query === query && rag.scores);
   const scores = useMemo(() => (mode === 'bm25' || !query ? bm25 : ragWaiting ? new Map() : rag.scores),
     [mode, query, bm25, ragWaiting, rag.scores]);
   const state = {selected, scores, savedOnly, saved};
-  const results = useMemo(() => (data ? sortRecipes(filterRecipes(data, state), sort, scores) : []),
-    [data, selected, scores, savedOnly, saved, sort]);
+  const results = useMemo(() => (view ? sortRecipes(filterRecipes(view, state), sort, scores) : []),
+    [view, selected, scores, savedOnly, saved, sort]);
 
   const reset = () => setShown(PAGE);
   const toggle = (facetId, value) => {
@@ -129,63 +157,70 @@ export default function App() {
   const clearAll = () => { setSelected({}); setSearch(''); setDraft(''); setSavedOnly(false); reset(); };
 
   const chips = [];
-  if (query) chips.push({key: 'q', label: `${mode === 'rag' ? 'RAG' : 'BM25'} search: “${query}”`, remove: () => { setSearch(''); setDraft(''); }});
-  if (savedOnly) chips.push({key: 'saved', label: 'Saved only', remove: () => setSavedOnly(false)});
+  if (query) chips.push({key: 'q', label: t('searchChip', mode === 'rag' ? 'RAG' : 'BM25', query), remove: () => { setSearch(''); setDraft(''); }});
+  if (savedOnly) chips.push({key: 'saved', label: t('savedOnlyChip'), remove: () => setSavedOnly(false)});
   for (const f of FACETS) for (const v of selected[f.id] || []) {
-    chips.push({key: f.id + v, facet: f.label, label: f.display ? f.display(v) : v, remove: () => toggle(f.id, v)});
+    chips.push({key: f.id + v, facet: t.facet(f), label: t.value(f, v), remove: () => toggle(f.id, v)});
   }
 
-  const open = data && openId ? data.byId.get(openId) : null;
+  const open = view && openId ? view.byId.get(openId) : null;
+  const status = error ? t('loadError', error)
+    : ragWaiting ? t.ragStatus(rag.query === query && rag.status) || t('loadingRag')
+    : !data ? t('loading')
+    : lang === 'es' && !esData && !esError ? t('loadingSpanish')
+    : t('count', results.length, data.recipes.length);
 
   return (
+    <LangContext.Provider value={t}>
     <MotionConfig reducedMotion="user">
       <header className="site-header">
         <button type="button" className="menu-btn" aria-controls="facets" aria-expanded={filtersOpen}
-          aria-label={filtersOpen ? 'Close filters' : 'Open filters'} onClick={() => setFiltersOpen((o) => !o)}>
+          aria-label={filtersOpen ? t('closeFilters') : t('openFilters')} onClick={() => setFiltersOpen((o) => !o)}>
           <span className="menu-icon" aria-hidden="true"><i /><i /><i /></span>
         </button>
         <div className="brand">
-          <h1>Recipe Browser</h1>
-          <p className="tagline">A faceted collection of {data ? data.recipes.length : '…'} recipes</p>
+          <h1>{t('siteTitle')}</h1>
+          <p className="tagline">{t('tagline', data ? data.recipes.length : '…')}</p>
         </div>
         <form className="search" role="search" onSubmit={(e) => { e.preventDefault(); setSearch(draft.trim()); reset(); }}>
-          <div className="search-mode" role="group" aria-label="Search type">
-            {[['bm25', 'BM25', 'Keyword search (BM25)'], ['rag', 'RAG', 'Meaning search (RAG embeddings)']].map(([m, label, title]) => (
+          <LanguageSwitch lang={lang} onChange={setLang} />
+          <div className="search-mode" role="group" aria-label={t('searchType')}>
+            {[['bm25', 'BM25', t('bm25Title')], ['rag', 'RAG', t('ragTitle')]].map(([m, label, title]) => (
               <button key={m} type="button" title={title} aria-pressed={mode === m} onClick={() => setMode(m)}>{label}</button>
             ))}
           </div>
-          <label htmlFor="q" className="sr-only">Search recipes</label>
-          <input id="q" type="search" value={draft} placeholder={mode === 'rag' ? 'Ask, e.g. “easy vegan dinner”…' : 'Search titles, ingredients, steps…'} autoComplete="off"
+          <label htmlFor="q" className="sr-only">{t('searchLabel')}</label>
+          <input id="q" type="search" value={draft} placeholder={mode === 'rag' ? t('phRag') : t('phBm25')} autoComplete="off"
             onChange={(e) => { setDraft(e.target.value); if (!e.target.value) setSearch(''); }} />
-          <button type="submit" className="primary">Search</button>
+          <button type="submit" className="primary">{t('search')}</button>
         </form>
         <Account user={user} savedCount={saved.size} />
       </header>
 
       <div className={'layout' + (filtersOpen ? ' filters-open' : '')}>
         {filtersOpen && <div className="filters-backdrop" onClick={() => setFiltersOpen(false)} aria-hidden="true" />}
-        <aside className="facets" id="facets" aria-label="Filters">
+        <aside className="facets" id="facets" aria-label={t('filters')}>
           <div className="facets-head">
-            <h2>Filters</h2>
-            <button type="button" className="link-btn" onClick={clearAll}>Clear all</button>
-            <button type="button" className="close-filters" aria-label="Close filters" onClick={() => setFiltersOpen(false)}>×</button>
+            <h2>{t('filters')}</h2>
+            <button type="button" className="link-btn" onClick={clearAll}>{t('clearAll')}</button>
+            <button type="button" className="close-filters" aria-label={t('closeFilters')} onClick={() => setFiltersOpen(false)}>×</button>
           </div>
           <label className="saved-toggle">
             <input type="checkbox" checked={savedOnly} onChange={(e) => { setSavedOnly(e.target.checked); reset(); }} />
-            <span>Saved recipes only</span><span className="v-count">{saved.size}</span>
+            <span>{t('savedOnly')}</span><span className="v-count">{saved.size}</span>
           </label>
-          {data && <FacetPanel data={data} state={state} onToggle={toggle} />}
+          {view && <FacetPanel data={view} state={state} onToggle={toggle} />}
         </aside>
 
         <main className="results">
           <div className="results-bar">
             <p className="result-count" aria-live="polite">
-              {error || (ragWaiting ? (rag.query === query && rag.status) || 'Loading RAG search…' : data ? `${results.length} recipe${results.length === 1 ? '' : 's'}${results.length === data.recipes.length ? '' : ` of ${data.recipes.length}`}` : 'Loading…')}
+              {status}
             </p>
-            <label className="sort">Sort
+            <label className="sort">{t('sort')}
               <select value={sort} onChange={(e) => setSort(e.target.value)}>
                 {Object.entries(SORTS).filter(([k]) => k !== 'relevance' || query).map(([k, v]) => (
-                  <option key={k} value={k}>{v.label}</option>
+                  <option key={k} value={k}>{t.sort(k, v.label)}</option>
                 ))}
               </select>
             </label>
@@ -194,7 +229,7 @@ export default function App() {
           {chips.length > 0 && (
             <div className="active-filters">
               {chips.map((c) => (
-                <button key={c.key} type="button" className="chip" onClick={c.remove} aria-label={`Remove ${c.facet ? c.facet + ': ' : ''}${c.label}`}>
+                <button key={c.key} type="button" className="chip" onClick={c.remove} aria-label={`${t('remove')} ${c.facet ? c.facet + ': ' : ''}${c.label}`}>
                   {c.facet && <span className="chip-facet">{c.facet}: </span>}{c.label}<span aria-hidden="true"> ×</span>
                 </button>
               ))}
@@ -206,10 +241,10 @@ export default function App() {
               <RecipeCard key={r.id} recipe={r} saved={saved.has(r.id)} onOpen={() => setOpenId(r.id)} onSave={() => toggleSaved(r.id)} />
             ))}
           </ol>
-          {data && !ragWaiting && results.length === 0 && <p className="empty-state">No recipes match. Try removing a filter.</p>}
+          {data && !ragWaiting && results.length === 0 && <p className="empty-state">{t('empty')}</p>}
           {results.length > shown && (
             <button type="button" className="primary more-btn" onClick={() => setShown((n) => n + PAGE)}>
-              Show more recipes ({results.length - shown} left)
+              {t('more', results.length - shown)}
             </button>
           )}
         </main>
@@ -217,10 +252,11 @@ export default function App() {
 
       <AnimatePresence>
         {open && (
-          <RecipeDetail key="detail" recipe={open} data={data} saved={saved.has(open.id)}
+          <RecipeDetail key="detail" recipe={open} data={view} saved={saved.has(open.id)}
             onSave={() => toggleSaved(open.id)} onOpen={setOpenId} onClose={() => setOpenId(null)} />
         )}
       </AnimatePresence>
     </MotionConfig>
+    </LangContext.Provider>
   );
 }

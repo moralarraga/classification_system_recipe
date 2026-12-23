@@ -27,12 +27,12 @@ const STOPWORDS = new Set(("a an and are as at be by for from has in into is it 
   "to with your you until then about over add cup cups tablespoon tablespoons teaspoon teaspoons " +
   "minute minutes").split(" "));
 
-export function tokenize(text) {
+export function tokenize(text, stopwords = STOPWORDS) {
   return String(text || "")
     .toLowerCase()
     .normalize("NFD").replace(/[̀-ͯ]/g, "") // "jalapeño" matches "jalapeno"
     .split(/[^a-z0-9]+/)
-    .filter((t) => t && t.length > 1 && !STOPWORDS.has(t))
+    .filter((t) => t && t.length > 1 && !stopwords.has(t))
     .map(stem);
 }
 
@@ -74,23 +74,25 @@ function recipeText(r) {
   return parts.join(" ");
 }
 
-export function buildSearchIndex(recipes) {
+// extraStopwords: e.g. Spanish stopwords for the Spanish version of the site.
+export function buildSearchIndex(recipes, extraStopwords = []) {
+  const stop = extraStopwords.length ? new Set([...STOPWORDS, ...extraStopwords.map((w) => fold(w))]) : STOPWORDS;
   const docs = new Map();   // id -> {tf: Map(term -> count), len, text}
   const df = new Map();     // term -> number of docs containing it
   let totalLen = 0;
   for (const r of recipes) {
-    const tokens = tokenize(recipeText(r));
+    const tokens = tokenize(recipeText(r), stop);
     const tf = new Map();
     for (const t of tokens) tf.set(t, (tf.get(t) || 0) + 1);
     for (const t of tf.keys()) df.set(t, (df.get(t) || 0) + 1);
     docs.set(r.id, { tf, len: tokens.length, text: fold(allFields(r)) });
     totalLen += tokens.length;
   }
-  return { docs, df, N: recipes.length, avgLen: totalLen / Math.max(recipes.length, 1) };
+  return { docs, df, stop, N: recipes.length, avgLen: totalLen / Math.max(recipes.length, 1) };
 }
 
 export function searchRecipes(index, query) {
-  const terms = [...new Set(tokenize(query))];
+  const terms = [...new Set(tokenize(query, index.stop || STOPWORDS))];
   const words = fold(query).split(/\s+/).filter(Boolean);
   const scores = new Map();
   if (!terms.length && !words.length) return scores;
